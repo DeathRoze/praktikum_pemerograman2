@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Tabel "Tugas": daftar tugas kuliah mahasiswa (To-Do List)
+model Tugas {
+  id         Int      @id @default(autoincrement()) // Int      : nomor urut otomatis (Primary Key)
+  judul      String                                 // String   : judul tugas
+  mataKuliah String   @default("Umum")              // String   : nama mata kuliah
+  tenggat    DateTime                               // DateTime : batas waktu pengumpulan
+  selesai    Boolean  @default(false)               // Boolean  : status sudah selesai atau belum
+  createdAt  DateTime @default(now())               // DateTime : waktu dibuat, tercatat otomatis
+}
